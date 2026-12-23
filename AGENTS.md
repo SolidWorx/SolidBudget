@@ -74,6 +74,12 @@ Three specifics worth spelling out, because they are easy to get wrong:
 - If Doctrine ORM is installed, schema changes go through migrations
   (`bin/console make:migration`, then `doctrine:migrations:migrate`), never
   `doctrine:schema:update` or hand-written SQL.
+- Migrations and queries must be database-agnostic. In migrations, change the
+  `Schema` object (`createTable()`, `addColumn()` with `Types::*`, `dropTable()`)
+  instead of calling `addSql()`. `make:migration` generates raw SQL for the current
+  database, so rewrite its output before running it. Don't use `$schema->edit()`:
+  it returns a new object that the migrations library ignores. For queries, use DQL
+  or the QueryBuilder, not vendor-specific SQL.
 - `.env` is committed and holds defaults only. Real secrets belong in `.env.local`
   (git-ignored) or the secrets vault (`bin/console secrets:set`), read via
   `%env(...)%`.

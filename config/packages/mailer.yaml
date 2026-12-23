@@ -1,3 +1,14 @@
 # yaml-language-server: $schema=../schema.json
 mailer:
     dsn: '%env(MAILER_DSN)%'
+    headers:
+        # Symfony refuses to send mail without a From address.
+        from: '%env(MAILER_FROM)%'
+
+parameters:
+    # Placeholder for local use; set MAILER_FROM to a real sender in each deployed environment.
+    env(MAILER_FROM): 'SolidBudget <no-reply@example.com>'
+
+when@test:
+    mailer:
+        dsn: 'null://null'

@@ -1963,6 +1963,164 @@
                 },
                 "additionalProperties": false
             },
+            "doctrine_migrations": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "enable_service_migrations": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Whether to enable fetching migrations from the service container."
+                    },
+                    "migrations_paths": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "description": "A list of namespace/path pairs where to look for migrations."
+                    },
+                    "services": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "description": "A set of services to pass to the underlying doctrine/migrations library, allowing to change its behaviour."
+                    },
+                    "factories": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "description": "A set of callables to pass to the underlying doctrine/migrations library as services, allowing to change its behaviour."
+                    },
+                    "storage": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "table_storage": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "properties": {
+                                    "table_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "version_column_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "version_column_length": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "executed_at_column_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "execution_time_column_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    }
+                                },
+                                "additionalProperties": false,
+                                "default": {
+                                    "table_name": null,
+                                    "version_column_name": null,
+                                    "version_column_length": null,
+                                    "executed_at_column_name": null,
+                                    "execution_time_column_name": null
+                                },
+                                "description": "The default metadata storage, implemented as a table in the database."
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "table_storage": {
+                                "table_name": null,
+                                "version_column_name": null,
+                                "version_column_length": null,
+                                "executed_at_column_name": null,
+                                "execution_time_column_name": null
+                            }
+                        },
+                        "description": "Storage to use for migration status metadata."
+                    },
+                    "migrations": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "description": "A list of migrations to load in addition to the one discovered via \"migrations_paths\"."
+                    },
+                    "connection": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "Connection name to use for the migrations database."
+                    },
+                    "em": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "Entity manager name to use for the migrations database (available when doctrine/orm is installed)."
+                    },
+                    "all_or_nothing": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": false,
+                        "description": "Run all migrations in a transaction."
+                    },
+                    "check_database_platform": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": true,
+                        "description": "Adds an extra check in the generated migrations to allow execution only on the same platform as they were initially generated on."
+                    },
+                    "custom_template": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "Custom template path for generated migration classes."
+                    },
+                    "organize_migrations": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": false,
+                        "description": "Organize migrations mode. Possible values are: \"BY_YEAR\", \"BY_YEAR_AND_MONTH\", false"
+                    },
+                    "enable_profiler": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Whether or not to enable the profiler collector to calculate and visualize migration status. This adds some queries overhead."
+                    },
+                    "transactional": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Whether or not to wrap migrations in a single transaction."
+                    }
+                },
+                "patternProperties": {
+                    "^migration$": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "description": "A list of migrations to load in addition to the one discovered via \"migrations_paths\"."
+                            }
+                        ]
+                    },
+                    "^migrations_path$": {
+                        "$ref": "#/$defs/types/variable"
+                    }
+                },
+                "additionalProperties": false
+            },
             "framework": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -6488,6 +6646,313 @@
                     "utf8": true
                 }
             },
+            "scheb_two_factor": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "persister": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "scheb_two_factor.persister.doctrine"
+                    },
+                    "model_manager_name": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "security_tokens": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "default": [
+                            "Symfony\\Component\\Security\\Core\\Authentication\\Token\\UsernamePasswordToken",
+                            "Symfony\\Component\\Security\\Http\\Authenticator\\Token\\PostAuthenticationToken"
+                        ]
+                    },
+                    "ip_whitelist": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ]
+                    },
+                    "ip_whitelist_provider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "scheb_two_factor.default_ip_whitelist_provider"
+                    },
+                    "two_factor_token_factory": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "scheb_two_factor.default_token_factory"
+                    },
+                    "two_factor_provider_decider": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "scheb_two_factor.default_provider_decider"
+                    },
+                    "two_factor_condition": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "code_reuse_cache": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "code_reuse_cache_duration": {
+                        "$ref": "#/$defs/types/integer",
+                        "default": 60
+                    },
+                    "code_reuse_default_handler": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null
+                    },
+                    "trusted_device": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": false
+                                    },
+                                    "manager": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "scheb_two_factor.default_trusted_device_manager"
+                                    },
+                                    "lifetime": {
+                                        "$ref": "#/$defs/types/integer",
+                                        "minimum": 1,
+                                        "default": 5184000
+                                    },
+                                    "extend_lifetime": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "key": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "cookie_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "trusted_device"
+                                    },
+                                    "cookie_secure": {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    true,
+                                                    false,
+                                                    "auto"
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ],
+                                        "default": "auto"
+                                    },
+                                    "cookie_domain": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "cookie_path": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "/"
+                                    },
+                                    "cookie_same_site": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "lax"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "manager": "scheb_two_factor.default_trusted_device_manager",
+                            "lifetime": 5184000,
+                            "extend_lifetime": false,
+                            "key": null,
+                            "cookie_name": "trusted_device",
+                            "cookie_secure": "auto",
+                            "cookie_domain": null,
+                            "cookie_path": "/",
+                            "cookie_same_site": "lax"
+                        }
+                    },
+                    "backup_codes": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": false
+                                    },
+                                    "manager": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "scheb_two_factor.default_backup_code_manager"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "manager": "scheb_two_factor.default_backup_code_manager"
+                        }
+                    },
+                    "email": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": false
+                                    },
+                                    "mailer": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "code_generator": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "scheb_two_factor.security.email.default_code_generator"
+                                    },
+                                    "form_renderer": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "sender_email": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "sender_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "template": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "@SchebTwoFactor/Authentication/form.html.twig"
+                                    },
+                                    "digits": {
+                                        "$ref": "#/$defs/types/integer",
+                                        "minimum": 1,
+                                        "default": 4
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "mailer": null,
+                            "code_generator": "scheb_two_factor.security.email.default_code_generator",
+                            "form_renderer": null,
+                            "sender_email": null,
+                            "sender_name": null,
+                            "template": "@SchebTwoFactor/Authentication/form.html.twig",
+                            "digits": 4
+                        }
+                    },
+                    "totp": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": false
+                                    },
+                                    "form_renderer": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "issuer": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "server_name": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": null
+                                    },
+                                    "leeway": {
+                                        "$ref": "#/$defs/types/integer",
+                                        "minimum": 0,
+                                        "default": 0
+                                    },
+                                    "parameters": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/object_null_or_true",
+                                                "additionalProperties": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "template": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "@SchebTwoFactor/Authentication/form.html.twig"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "form_renderer": null,
+                            "issuer": null,
+                            "server_name": null,
+                            "leeway": 0,
+                            "parameters": [],
+                            "template": "@SchebTwoFactor/Authentication/form.html.twig"
+                        }
+                    }
+                },
+                "additionalProperties": false
+            },
             "scheduler": {
                 "anyOf": [
                     {
@@ -9634,6 +10099,96 @@
                                         }
                                     },
                                     "additionalProperties": false
+                                },
+                                "two_factor": {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "check_path": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "/2fa_check"
+                                        },
+                                        "post_only": {
+                                            "$ref": "#/$defs/types/boolean",
+                                            "default": true
+                                        },
+                                        "auth_form_path": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "/2fa"
+                                        },
+                                        "always_use_default_target_path": {
+                                            "$ref": "#/$defs/types/boolean",
+                                            "default": false
+                                        },
+                                        "default_target_path": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "/"
+                                        },
+                                        "success_handler": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        },
+                                        "failure_handler": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        },
+                                        "authentication_required_handler": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        },
+                                        "auth_code_parameter_name": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "_auth_code"
+                                        },
+                                        "trusted_parameter_name": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "_trusted"
+                                        },
+                                        "remember_me_sets_trusted": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": false
+                                        },
+                                        "multi_factor": {
+                                            "$ref": "#/$defs/types/boolean",
+                                            "default": false
+                                        },
+                                        "prepare_on_login": {
+                                            "$ref": "#/$defs/types/boolean",
+                                            "default": false
+                                        },
+                                        "prepare_on_access_denied": {
+                                            "$ref": "#/$defs/types/boolean",
+                                            "default": false
+                                        },
+                                        "enable_csrf": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": false
+                                        },
+                                        "csrf_parameter": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "_csrf_token"
+                                        },
+                                        "csrf_token_id": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "two_factor"
+                                        },
+                                        "csrf_header": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        },
+                                        "csrf_token_manager": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "scheb_two_factor.csrf_token_manager"
+                                        },
+                                        "time_limit": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": 300
+                                        },
+                                        "provider": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": null
+                                        }
+                                    },
+                                    "additionalProperties": false
                                 }
                             },
                             "patternProperties": {
@@ -10587,6 +11142,31 @@
                     "controllers_json": {
                         "$ref": "#/$defs/types/scalar",
                         "default": "%kernel.project_dir%/assets/controllers.json"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "symfonycasts_reset_password": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "request_password_repository": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "A class that implements ResetPasswordRequestRepositoryInterface - usually your ResetPasswordRequestRepository."
+                    },
+                    "lifetime": {
+                        "$ref": "#/$defs/types/integer",
+                        "default": 3600,
+                        "description": "The length of time in seconds that a password reset request is valid for after it is created."
+                    },
+                    "throttle_limit": {
+                        "$ref": "#/$defs/types/integer",
+                        "default": 3600,
+                        "description": "Another password reset cannot be made faster than this throttle time in seconds."
+                    },
+                    "enable_garbage_collection": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Enable/Disable automatic garbage collection."
                     }
                 },
                 "additionalProperties": false
@@ -12253,6 +12833,9 @@
         "doctrine": {
             "$ref": "#/$defs/nodes/doctrine"
         },
+        "doctrine_migrations": {
+            "$ref": "#/$defs/nodes/doctrine_migrations"
+        },
         "framework": {
             "$ref": "#/$defs/nodes/framework"
         },
@@ -12292,6 +12875,9 @@
         "router": {
             "$ref": "#/$defs/nodes/router"
         },
+        "scheb_two_factor": {
+            "$ref": "#/$defs/nodes/scheb_two_factor"
+        },
         "scheduler": {
             "$ref": "#/$defs/nodes/scheduler"
         },
@@ -12303,6 +12889,9 @@
         },
         "stimulus": {
             "$ref": "#/$defs/nodes/stimulus"
+        },
+        "symfonycasts_reset_password": {
+            "$ref": "#/$defs/nodes/symfonycasts_reset_password"
         },
         "symfonycasts_verify_email": {
             "$ref": "#/$defs/nodes/symfonycasts_verify_email"
@@ -12349,6 +12938,9 @@
                 "doctrine": {
                     "$ref": "#/$defs/nodes/doctrine"
                 },
+                "doctrine_migrations": {
+                    "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -12393,6 +12985,9 @@
                 "router": {
                     "$ref": "#/$defs/nodes/router"
                 },
+                "scheb_two_factor": {
+                    "$ref": "#/$defs/nodes/scheb_two_factor"
+                },
                 "scheduler": {
                     "$ref": "#/$defs/nodes/scheduler"
                 },
@@ -12405,6 +13000,9 @@
                 "services": true,
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
+                },
+                "symfonycasts_reset_password": {
+                    "$ref": "#/$defs/nodes/symfonycasts_reset_password"
                 },
                 "symfonycasts_verify_email": {
                     "$ref": "#/$defs/nodes/symfonycasts_verify_email"
@@ -12457,6 +13055,9 @@
                 "doctrine": {
                     "$ref": "#/$defs/nodes/doctrine"
                 },
+                "doctrine_migrations": {
+                    "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -12498,6 +13099,9 @@
                 "router": {
                     "$ref": "#/$defs/nodes/router"
                 },
+                "scheb_two_factor": {
+                    "$ref": "#/$defs/nodes/scheb_two_factor"
+                },
                 "scheduler": {
                     "$ref": "#/$defs/nodes/scheduler"
                 },
@@ -12510,6 +13114,9 @@
                 "services": true,
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
+                },
+                "symfonycasts_reset_password": {
+                    "$ref": "#/$defs/nodes/symfonycasts_reset_password"
                 },
                 "symfonycasts_verify_email": {
                     "$ref": "#/$defs/nodes/symfonycasts_verify_email"
@@ -12564,6 +13171,9 @@
                 "doctrine": {
                     "$ref": "#/$defs/nodes/doctrine"
                 },
+                "doctrine_migrations": {
+                    "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -12603,6 +13213,9 @@
                 "router": {
                     "$ref": "#/$defs/nodes/router"
                 },
+                "scheb_two_factor": {
+                    "$ref": "#/$defs/nodes/scheb_two_factor"
+                },
                 "scheduler": {
                     "$ref": "#/$defs/nodes/scheduler"
                 },
@@ -12614,6 +13227,9 @@
                 },
                 "stimulus": {
                     "$ref": "#/$defs/nodes/stimulus"
+                },
+                "symfonycasts_reset_password": {
+                    "$ref": "#/$defs/nodes/symfonycasts_reset_password"
                 },
                 "symfonycasts_verify_email": {
                     "$ref": "#/$defs/nodes/symfonycasts_verify_email"
