@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./vendor/solidworx/platform/platform-schema.json
 platform:
-  name: 'Platform Test App'
+  name: 'SolidBudget'
   version: '1.0.0'
 
   security:

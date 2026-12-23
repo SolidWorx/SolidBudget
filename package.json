@@ -16,9 +16,9 @@
     "license": "UNLICENSED",
     "private": true,
     "scripts": {
-        "dev": "../node_modules/.bin/encore dev",
-        "watch": "../node_modules/.bin/encore dev --watch",
-        "build": "../node_modules/.bin/encore production"
+        "dev": "encore dev",
+        "watch": "encore dev --watch",
+        "build": "encore production"
     },
     "type": "module"
 }
