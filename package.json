@@ -1,0 +1,24 @@
+{
+    "devDependencies": {
+        "@babel/core": "^8.0.0",
+        "@babel/preset-env": "^8.0.0",
+        "@solidworx/platform": "file:vendor/solidworx/platform/assets",
+        "@symfony/stimulus-bridge": "^4.0.1",
+        "@symfony/ux-autocomplete": "file:vendor/symfony/ux-autocomplete/assets",
+        "@symfony/ux-live-component": "file:vendor/symfony/ux-live-component/assets",
+        "@symfony/webpack-encore": "^5.2.0 || ^6.0.0 || ^7.0.0",
+        "@tabler/core": "^1.5.1",
+        "babel-plugin-polyfill-corejs3": "^1.0.0",
+        "core-js": "^3.49.0",
+        "tom-select": "^2.2.2",
+        "typescript": "^5.9.3"
+    },
+    "license": "UNLICENSED",
+    "private": true,
+    "scripts": {
+        "dev": "../node_modules/.bin/encore dev",
+        "watch": "../node_modules/.bin/encore dev --watch",
+        "build": "../node_modules/.bin/encore production"
+    },
+    "type": "module"
+}
