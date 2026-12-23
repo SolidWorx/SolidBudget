@@ -23,15 +23,17 @@ final readonly class CreateUserCommand
 
     public function __invoke(
         SymfonyStyle $io,
-        #[Argument('The email address')] string $email = 'test@example.com',
-        #[Argument('The plain-text password')] string $password = 'password',
+        #[Argument(description: 'The email address')]
+        string $email = 'test@example.com',
+        #[Argument(description: 'The plain-text password')]
+        string $password = 'password',
     ): int {
         $user = new User();
         $user->setEmail($email);
         $user->setFirstName('Test');
         $user->setLastName('User');
-        $user->setEnabled(true);
-        $user->setVerified(true);
+        $user->setEnabled(enabled: true);
+        $user->setVerified(verified: true);
         $user->setRoles(['ROLE_USER']);
         $user->setPassword($this->passwordHasher->hashPassword($user, $password));
 

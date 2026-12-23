@@ -25,3 +25,10 @@ when@prod:
     ux_icons:
         # Suppress exceptions for missing icons in production
         ignore_not_found: true
+
+when@test:
+    ux_icons:
+        iconify:
+            # Tests must not depend on api.iconify.design. If one fails on a missing icon, run
+            # `bin/console ux:icons:lock` and commit the file.
+            on_demand: false

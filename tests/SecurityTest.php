@@ -11,6 +11,7 @@ use SolidWorx\Platform\PlatformBundle\Entity\Tenant;
 use SolidWorx\Platform\PlatformBundle\Entity\UserTenant;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class SecurityTest extends WebTestCase
@@ -49,18 +50,22 @@ final class SecurityTest extends WebTestCase
     public function testPasswordCanBeResetFromTheEmailedLink(): void
     {
         $client = self::createClient();
-        $email = $this->createUser()->getEmail();
+        $email = (string) $this->createUser()->getEmail();
 
-        $form = $client->request('GET', '/reset-password')->filter('input[type=email]')->closest('form')->form();
-        $client->submit($form, [$this->field($client, 'input[type=email]') => $email]);
+        $form = $client->request('GET', '/reset-password')->filterXPath('//form[.//input[@type="email"]]')->form();
+        $client->submit($form, [
+            $this->field($client, 'input[type=email]') => $email,
+        ]);
 
         self::assertResponseRedirects('/reset-password/check-email');
         self::assertEmailCount(1);
         $message = self::getMailerMessage();
+        self::assertInstanceOf(Email::class, $message);
         self::assertEmailAddressContains($message, 'To', $email);
         self::assertEmailHasHeader($message, 'From');
-        self::assertMatchesRegularExpression('~/reset-password/reset/\w+~', $message->getHtmlBody());
-        preg_match('~/reset-password/reset/\w+~', $message->getHtmlBody(), $link);
+        $html = $message->getHtmlBody();
+        self::assertIsString($html);
+        self::assertSame(1, preg_match('~/reset-password/reset/\w+~', $html, $link));
 
         $client->request('GET', $link[0]);
         $client->followRedirect();
@@ -92,8 +97,12 @@ final class SecurityTest extends WebTestCase
         self::assertSelectorExists('[name=_auth_code]');
 
         $code = self::getContainer()->get(EntityManagerInterface::class)
-            ->getRepository(User::class)->findOneBy(['email' => $user->getEmail()])->getEmailAuthCode();
-        $client->submit($crawler->filter('[name=_auth_code]')->closest('form')->form(), ['_auth_code' => $code]);
+            ->getRepository(User::class)->findOneBy([
+                'email' => $user->getEmail(),
+            ])?->getEmailAuthCode();
+        $client->submit($crawler->filterXPath('//form[.//input[@name="_auth_code"]]')->form(), [
+            '_auth_code' => $code,
+        ]);
 
         $client->request('GET', '/profile');
         self::assertResponseIsSuccessful();
@@ -101,13 +110,16 @@ final class SecurityTest extends WebTestCase
 
     private function field(KernelBrowser $client, string $selector): string
     {
-        return $client->getCrawler()->filter($selector)->attr('name');
+        return (string) $client->getCrawler()->filter($selector)->attr('name');
     }
 
     private function signIn(KernelBrowser $client, User $user): void
     {
-        $form = $client->request('GET', '/login')->filter('[name=_password]')->closest('form')->form();
-        $client->submit($form, ['_username' => $user->getEmail(), '_password' => self::PASSWORD]);
+        $form = $client->request('GET', '/login')->filterXPath('//form[.//input[@name="_password"]]')->form();
+        $client->submit($form, [
+            '_username' => $user->getEmail(),
+            '_password' => self::PASSWORD,
+        ]);
 
         self::assertResponseRedirects();
     }
@@ -115,7 +127,7 @@ final class SecurityTest extends WebTestCase
     private function createUser(bool $twoFactor = false): User
     {
         $user = new User();
-        $user->setEmail(uniqid('user', true).'@example.com')
+        $user->setEmail(uniqid('user', true) . '@example.com')
             ->setEnabled(true)
             ->setVerified(true);
         $user->setPassword(self::getContainer()->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));

@@ -92,11 +92,20 @@ Install `symfony/test-pack` if it isn't already. Functional/HTTP tests extend
 until it has a test that exercises it the way a caller would, an HTTP request for
 a controller or a service call for a service, not just "it didn't throw."
 
-## Code style
+## Code style and checks
 
-Symfony's coding standard, the `@Symfony` php-cs-fixer ruleset (a PSR-12-derived
-superset). Run `vendor/bin/php-cs-fixer fix` if `friendsofphp/php-cs-fixer` is
-installed; it isn't part of the skeleton by default.
+The rules come from `solidworx/platform` (`vendor/solidworx/platform/src/Tools/config/`); the config
+files here only import them and add paths. Change a shared rule in the platform, not here.
+
+- `vendor/bin/ecs check --fix`: coding standard.
+- `vendor/bin/rector`: refactoring rules, `src/` only.
+- `vendor/bin/phpstan --memory-limit=-1`: level max, no baseline. Needs a warm dev cache.
+- `composer normalize`, `bun run lint:js`, `bun run lint:css`.
+
+CaptainHook runs these on commit, and PHPUnit on push. CI runs them all, with PHPUnit on PHP 8.4 to
+8.6 on PostgreSQL and on MySQL, MariaDB and SQLite.
+
+Tests never download icons. After using a new icon, run `bin/console ux:icons:lock` and commit it.
 
 ## Discover, don't guess
 

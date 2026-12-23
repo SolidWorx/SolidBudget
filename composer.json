@@ -1,9 +1,7 @@
 {
     "name": "solidworx/solidbudget",
-    "type": "project",
     "license": "MIT",
-    "minimum-stability": "stable",
-    "prefer-stable": true,
+    "type": "project",
     "require": {
         "php": ">=8.4",
         "ext-ctype": "*",
@@ -11,32 +9,31 @@
         "doctrine/doctrine-bundle": "^3.4.2",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "solidworx/platform": "dev-main",
-        "symfony/console": "8.2.*",
-        "symfony/dotenv": "8.2.*",
+        "symfony/console": "~8.2.0",
+        "symfony/dotenv": "~8.2.0",
         "symfony/flex": "^2.12",
-        "symfony/framework-bundle": "8.2.*",
-        "symfony/runtime": "8.2.*",
-        "symfony/twig-bundle": "8.2.*",
-        "symfony/yaml": "8.2.*"
+        "symfony/framework-bundle": "~8.2.0",
+        "symfony/runtime": "~8.2.0",
+        "symfony/twig-bundle": "~8.2.0",
+        "symfony/yaml": "~8.2.0"
     },
-    "config": {
-        "allow-plugins": {
-            "php-http/discovery": true,
-            "symfony/flex": true,
-            "symfony/runtime": true
-        },
-        "bump-after-update": true,
-        "sort-packages": true
-    },
-    "autoload": {
-        "psr-4": {
-            "App\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "App\\Tests\\": "tests/"
-        }
+    "require-dev": {
+        "captainhook/captainhook-phar": "^5.29",
+        "ergebnis/composer-normalize": "^2.54",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-doctrine": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpstan/phpstan-symfony": "^2.1",
+        "phpunit/phpunit": "^13.4",
+        "rector/rector": "^2.7",
+        "symfony/browser-kit": "~8.2.0",
+        "symfony/css-selector": "~8.2.0",
+        "symfony/maker-bundle": "^1.68",
+        "symfony/web-profiler-bundle": "~8.2.0",
+        "symplify/easy-coding-standard": "^13.3"
     },
     "replace": {
         "symfony/polyfill-ctype": "*",
@@ -50,20 +47,32 @@
         "symfony/polyfill-php83": "*",
         "symfony/polyfill-php84": "*"
     },
-    "scripts": {
-        "auto-scripts": {
-            "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd"
-        },
-        "post-install-cmd": [
-            "@auto-scripts"
-        ],
-        "post-update-cmd": [
-            "@auto-scripts"
-        ]
-    },
     "conflict": {
         "symfony/symfony": "*"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "captainhook/captainhook-phar": true,
+            "ergebnis/composer-normalize": true,
+            "php-http/discovery": true,
+            "phpstan/extension-installer": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "bump-after-update": true,
+        "sort-packages": true
     },
     "extra": {
         "symfony": {
@@ -71,11 +80,16 @@
             "require": "8.2.*"
         }
     },
-    "require-dev": {
-        "phpunit/phpunit": "^13.4",
-        "symfony/browser-kit": "8.2.*",
-        "symfony/css-selector": "8.2.*",
-        "symfony/maker-bundle": "^1.68",
-        "symfony/web-profiler-bundle": "8.2.*"
+    "scripts": {
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ],
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+        }
     }
 }
