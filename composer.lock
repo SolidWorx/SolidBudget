@@ -3512,12 +3512,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "342a166bccc252b3424705819cf4705940271cdf"
+                "reference": "4e24ab07312510d1d4310dbbb666740ea396e24d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/342a166bccc252b3424705819cf4705940271cdf",
-                "reference": "342a166bccc252b3424705819cf4705940271cdf",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/4e24ab07312510d1d4310dbbb666740ea396e24d",
+                "reference": "4e24ab07312510d1d4310dbbb666740ea396e24d",
                 "shasum": ""
             },
             "require": {
@@ -3628,8 +3628,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/main"
             },
-            "time": "2026-12-23T14:22:18+00:00",
-            "published-time": "2026-12-23T14:22:54+00:00"
+            "time": "2026-12-23T15:44:04+00:00",
+            "published-time": "2026-12-23T15:44:10+00:00"
         },
         {
             "name": "spomky-labs/otphp",
