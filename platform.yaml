@@ -13,6 +13,9 @@ platform:
     types:
       enable_utc_date: true
 
+  multi_tenancy:
+    enabled: true
+
   models:
     user: App\Entity\User
 

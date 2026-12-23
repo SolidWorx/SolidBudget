@@ -9,6 +9,12 @@ messenger:
         # failed: 'doctrine://default?queue_name=failed'
         sync: 'sync://'
 
+    buses:
+        messenger.bus.default:
+            middleware:
+                # Handles a message in the tenant it was dispatched from
+                - SolidWorx\Platform\PlatformBundle\Messenger\TenantMiddleware
+
     routing:
         # Route your messages to the transports
         # 'App\Message\YourMessage': async

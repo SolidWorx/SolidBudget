@@ -7,6 +7,8 @@ namespace App\Tests;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
+use SolidWorx\Platform\PlatformBundle\Entity\Tenant;
+use SolidWorx\Platform\PlatformBundle\Entity\UserTenant;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -121,6 +123,9 @@ final class SecurityTest extends WebTestCase
 
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->persist($user);
+        // Without a workspace every page redirects to onboarding (see TenancyTest).
+        $entityManager->persist($tenant = new Tenant('Test workspace'));
+        $entityManager->persist(new UserTenant($user, $tenant));
         $entityManager->flush();
 
         return $user;
