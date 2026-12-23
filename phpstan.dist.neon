@@ -1,0 +1,19 @@
+parameters:
+    paths:
+        - src/
+        - tests/
+    symfony:
+        # Written by cache:clear, which composer install runs.
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    ignoreErrors:
+        # DBAL deprecates changing the Schema object in favour of edit(), but edit() returns a new
+        # object that the migrations library ignores (see AGENTS.md). The platform's User still maps
+        # last_login to the deprecated mutable type.
+        -
+            identifiers:
+                - method.deprecated
+                - classConstant.deprecated
+            path: src/Migrations/*
+
+includes:
+    - vendor/solidworx/platform/src/Tools/config/phpstan.neon

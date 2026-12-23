@@ -1,0 +1,59 @@
+{
+    "config": {
+        "includes": [
+            "vendor/solidworx/platform/src/Tools/config/captainhook.json"
+        ]
+    },
+    "pre-commit": {
+        "enabled": true,
+        "actions": [
+            {
+                "action": "bun run lint:js",
+                "conditions": [
+                    {
+                        "exec": "\\CaptainHook\\App\\Hook\\Condition\\FileStaged\\OfType",
+                        "args": ["js"]
+                    }
+                ]
+            },
+            {
+                "action": "bun run lint:css",
+                "conditions": [
+                    {
+                        "exec": "\\CaptainHook\\App\\Hook\\Condition\\FileStaged\\ThatIs",
+                        "args": [{"ofType": ["css", "scss"]}]
+                    }
+                ]
+            },
+            {
+                "action": "bin/console lint:twig templates",
+                "conditions": [
+                    {
+                        "exec": "\\CaptainHook\\App\\Hook\\Condition\\FileStaged\\OfType",
+                        "args": ["twig"]
+                    }
+                ]
+            },
+            {
+                "action": "bin/console lint:yaml config platform.yaml translations --parse-tags",
+                "conditions": [
+                    {
+                        "exec": "\\CaptainHook\\App\\Hook\\Condition\\FileStaged\\OfType",
+                        "args": ["yaml"]
+                    }
+                ]
+            }
+        ]
+    },
+    "pre-push": {
+        "enabled": true,
+        "actions": [
+            {
+                "action": "bin/console lint:container"
+            },
+            {
+                "action": "symfony php bin/phpunit"
+            }
+        ]
+    }
+}

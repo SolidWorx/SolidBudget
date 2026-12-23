@@ -20,11 +20,21 @@ final class Version20261223131500 extends AbstractMigration
     {
         $tenant = $schema->createTable('platform_tenant');
         $tenant->addColumn('id', UlidType::NAME);
-        $tenant->addColumn('domain', Types::STRING, ['length' => 255, 'notnull' => false]);
-        $tenant->addColumn('timezone', Types::STRING, ['length' => 64, 'notnull' => false]);
+        $tenant->addColumn('domain', Types::STRING, [
+            'length' => 255,
+            'notnull' => false,
+        ]);
+        $tenant->addColumn('timezone', Types::STRING, [
+            'length' => 64,
+            'notnull' => false,
+        ]);
         $tenant->addColumn('created_at', Types::DATETIME_IMMUTABLE);
-        $tenant->addColumn('name', Types::STRING, ['length' => 255]);
-        $tenant->addColumn('created_by_id', UlidType::NAME, ['notnull' => false]);
+        $tenant->addColumn('name', Types::STRING, [
+            'length' => 255,
+        ]);
+        $tenant->addColumn('created_by_id', UlidType::NAME, [
+            'notnull' => false,
+        ]);
         $tenant->setPrimaryKey(['id']);
         $tenant->addUniqueIndex(['domain'], 'UNIQ_A4BEDF3FA7A91E0B');
 
@@ -37,8 +47,12 @@ final class Version20261223131500 extends AbstractMigration
         $membership->addUniqueIndex(['user_id', 'tenant_id'], 'uniq_user_tenant');
         $membership->addIndex(['user_id'], 'IDX_64ACD9F8A76ED395');
         $membership->addIndex(['tenant_id'], 'IDX_64ACD9F89033212A');
-        $membership->addForeignKeyConstraint('users', ['user_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_64ACD9F8A76ED395');
-        $membership->addForeignKeyConstraint('platform_tenant', ['tenant_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_64ACD9F89033212A');
+        $membership->addForeignKeyConstraint('users', ['user_id'], ['id'], [
+            'onDelete' => 'CASCADE',
+        ], 'FK_64ACD9F8A76ED395');
+        $membership->addForeignKeyConstraint('platform_tenant', ['tenant_id'], ['id'], [
+            'onDelete' => 'CASCADE',
+        ], 'FK_64ACD9F89033212A');
     }
 
     public function down(Schema $schema): void

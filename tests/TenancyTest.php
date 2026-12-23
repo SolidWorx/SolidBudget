@@ -24,8 +24,10 @@ final class TenancyTest extends WebTestCase
         self::assertResponseRedirects('/tenant/onboarding');
 
         $crawler = $client->followRedirect();
-        $name = $crawler->filter('input[type=text]')->attr('name');
-        $client->submit($crawler->filter('input[type=text]')->closest('form')->form(), [$name => 'Household']);
+        $name = (string) $crawler->filter('input[type=text]')->attr('name');
+        $client->submit($crawler->filterXPath('//form[.//input[@type="text"]]')->form(), [
+            $name => 'Household',
+        ]);
         self::assertResponseRedirects('/profile');
 
         $client->followRedirect();
@@ -67,17 +69,29 @@ final class TenancyTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
-    /** Posts the selection page's own form, with the workspace id swapped for the given one. */
+    /**
+     * Posts the selection page's own form, with the workspace id swapped for the given one.
+     */
     private function select(KernelBrowser $client, Tenant $tenant): void
     {
         $token = $client->getCrawler()->filter('[name=_token]')->attr('value');
-        $client->request('POST', '/tenant/select', ['_token' => $token, 'tenant' => (string) $tenant->getId()]);
+        $client->request('POST', '/tenant/select', [
+            '_token' => $token,
+            'tenant' => (string) $tenant->getId(),
+        ]);
     }
 
     private function tenant(string $name): Tenant
     {
-        return self::getContainer()->get(EntityManagerInterface::class)
-            ->getRepository(Tenant::class)->findOneBy(['name' => $name], ['id' => 'DESC']);
+        $tenant = self::getContainer()->get(EntityManagerInterface::class)
+            ->getRepository(Tenant::class)->findOneBy([
+                'name' => $name,
+            ], [
+                'id' => 'DESC',
+            ]);
+        self::assertInstanceOf(Tenant::class, $tenant);
+
+        return $tenant;
     }
 
     private function createUser(string ...$workspaces): User
@@ -85,7 +99,7 @@ final class TenancyTest extends WebTestCase
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
 
         $user = new User();
-        $user->setEmail(uniqid('user', true).'@example.com')
+        $user->setEmail(uniqid('user', true) . '@example.com')
             ->setPassword('unused')
             ->setEnabled(true)
             ->setVerified(true);
